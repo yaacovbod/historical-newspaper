@@ -16,7 +16,7 @@ No test suite exists in this project.
 
 ```
 GEMINI_API_KEY        # Google Gemini API key
-GEMINI_MODEL          # Optional, model id (default: gemini-4-carbon. gemini-2.5-pro was shut down on 2026-12-01). Set in Vercel to switch models without code changes
+GEMINI_MODEL          # Optional, model id (default: gemini-4-hydrogen, chosen over gemini-4-carbon after a side-by-side test: similar quality, ~3x cheaper, ~2.7x faster. gemini-2.5-pro was shut down on 2026-12-01). Set in Vercel to switch models without code changes
 REDIS_URL             # Redis connection string (ioredis)
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
 CLERK_SECRET_KEY

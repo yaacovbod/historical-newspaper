@@ -1,6 +1,7 @@
 // שם המודל נקבע במשתנה הסביבה GEMINI_MODEL, כדי שאפשר יהיה להחליף מודל ב-Vercel בלי לשנות קוד
 // gemini-2.5-pro הושבת ב-1.12.2026 (בקשות אליו מנותבות ל-gemini-3.8-flash)
-export const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-4-carbon'
+// נבחר hydrogen אחרי השוואה מול carbon על אותו קלט: איכות דומה, פי 3 זול יותר ופי 2.7 מהיר יותר (9.12.2026)
+export const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-4-hydrogen'
 
 export function geminiUrl(): string {
   return `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`
