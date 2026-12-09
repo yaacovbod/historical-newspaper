@@ -3,6 +3,7 @@ import { auth, currentUser } from '@clerk/nextjs/server'
 import type { FormData } from '@/lib/types'
 import { buildNewsPrompt, buildSecondaryPrompt, buildEditorialPrompt } from '@/lib/prompts'
 import { redis } from '@/lib/redis'
+import { geminiUrl, extractText, type GeminiResponse } from '@/lib/gemini'
 
 const MAX_ARTICLES = 5
 const ADMIN_EMAIL = 'yaacovbod@gmail.com'
@@ -66,10 +67,10 @@ export async function POST(request: NextRequest) {
   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
     try {
       geminiResponse = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent?key=${apiKey}`,
+        geminiUrl(),
         {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
           body: JSON.stringify(geminiPayload),
         }
       )
@@ -97,14 +98,14 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  let geminiData: { candidates?: { content?: { parts?: { text?: string }[] } }[] }
+  let geminiData: GeminiResponse
   try {
-    geminiData = await geminiResponse.json()
+    geminiData = await geminiResponse!.json()
   } catch {
     return NextResponse.json({ error: 'תגובה לא תקינה מ-Gemini' }, { status: 502 })
   }
 
-  const result = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text
+  const result = extractText(geminiData)
   if (!result) {
     return NextResponse.json({ error: 'לא התקבל תוכן מ-Gemini' }, { status: 502 })
   }

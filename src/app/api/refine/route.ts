@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { geminiUrl, extractText, type GeminiResponse } from '@/lib/gemini'
 
 export async function POST(request: NextRequest) {
   const apiKey = process.env.GEMINI_API_KEY
@@ -31,10 +32,10 @@ ${body.refinement}`
   let geminiResponse: Response
   try {
     geminiResponse = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent?key=${apiKey}`,
+      geminiUrl(),
       {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
         body: JSON.stringify(geminiPayload),
       }
     )
@@ -50,14 +51,14 @@ ${body.refinement}`
     )
   }
 
-  let geminiData: { candidates?: { content?: { parts?: { text?: string }[] } }[] }
+  let geminiData: GeminiResponse
   try {
     geminiData = await geminiResponse.json()
   } catch {
     return NextResponse.json({ error: 'תגובה לא תקינה מ-Gemini' }, { status: 502 })
   }
 
-  const result = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text
+  const result = extractText(geminiData)
   if (!result) {
     return NextResponse.json({ error: 'לא התקבל תוכן מ-Gemini' }, { status: 502 })
   }

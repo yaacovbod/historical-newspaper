@@ -16,6 +16,7 @@ No test suite exists in this project.
 
 ```
 GEMINI_API_KEY        # Google Gemini API key
+GEMINI_MODEL          # Optional, model id (default: gemini-4-carbon. gemini-2.5-pro was shut down on 2026-12-01). Set in Vercel to switch models without code changes
 REDIS_URL             # Redis connection string (ioredis)
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
 CLERK_SECRET_KEY
@@ -40,7 +41,7 @@ The entire generation experience lives in a single client component (`src/app/pa
 
 ### AI Layer (`src/lib/prompts.ts`)
 
-Three prompt builders — `buildNewsPrompt`, `buildSecondaryPrompt`, `buildEditorialPrompt` — produce `{ system, user }` pairs sent directly to the Gemini REST API (`gemini-2.5-flash:generateContent`). No AI SDK is used; it's a raw `fetch` call in each route handler.
+Three prompt builders — `buildNewsPrompt`, `buildSecondaryPrompt`, `buildEditorialPrompt` — produce `{ system, user }` pairs sent directly to the Gemini REST API. No AI SDK is used; it's a raw `fetch` call in each route handler. The model id, URL and response text extraction live in `src/lib/gemini.ts` (model from `GEMINI_MODEL`).
 
 ### Data Layer (`src/lib/redis.ts`)
 
