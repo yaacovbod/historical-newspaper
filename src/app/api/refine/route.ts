@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { geminiUrl, extractText, type GeminiResponse } from '@/lib/gemini'
+import { cleanArticle } from '@/lib/clean-article'
 
 export async function POST(request: NextRequest) {
   const apiKey = process.env.GEMINI_API_KEY
@@ -59,7 +60,7 @@ ${body.refinement}`
     return NextResponse.json({ error: 'תגובה לא תקינה מ-Gemini' }, { status: 502 })
   }
 
-  const result = extractText(geminiData)
+  const result = cleanArticle(extractText(geminiData))
   if (!result) {
     return NextResponse.json({ error: 'לא התקבל תוכן מ-Gemini' }, { status: 502 })
   }

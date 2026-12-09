@@ -4,6 +4,7 @@ import type { FormData } from '@/lib/types'
 import { buildNewsPrompt, buildSecondaryPrompt, buildEditorialPrompt } from '@/lib/prompts'
 import { redis } from '@/lib/redis'
 import { geminiUrl, extractText, type GeminiResponse } from '@/lib/gemini'
+import { cleanArticle } from '@/lib/clean-article'
 
 const MAX_ARTICLES = 5
 const ADMIN_EMAIL = 'yaacovbod@gmail.com'
@@ -105,7 +106,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'תגובה לא תקינה מ-Gemini' }, { status: 502 })
   }
 
-  const result = extractText(geminiData)
+  const result = cleanArticle(extractText(geminiData))
   if (!result) {
     return NextResponse.json({ error: 'לא התקבל תוכן מ-Gemini' }, { status: 502 })
   }
