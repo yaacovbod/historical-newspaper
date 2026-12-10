@@ -39,6 +39,9 @@ export function validateFormData(body: FormData): string | null {
   }
 
   if (body.articleType === 'secondary') {
+    if (!['interview', 'opinion', 'background'].includes(body.subGenre)) {
+      return 'סוגת כתבת המשנה אינה מוכרת. רעננו את הדף ובחרו סוגה מחדש'
+    }
     if (tooLong(body.subTopic, LIMITS.shortText)) return `זווית הכתבה ארוכה מדי (עד ${LIMITS.shortText} תווים)`
     if (tooLong(body.stance, LIMITS.shortText)) return `העמדה ארוכה מדי (עד ${LIMITS.shortText} תווים)`
   }

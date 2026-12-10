@@ -17,7 +17,7 @@ const OPTIONS: { type: ArticleType; title: string; description: string }[] = [
   {
     type: 'secondary',
     title: 'כתבת משנה',
-    description: 'ראיון, מאמר דעה או מכתב למערכת — זווית נוספת על הנושא',
+    description: 'ראיון, מאמר דעה או כתבת רקע: זווית נוספת על הנושא',
   },
   {
     type: 'editorial',

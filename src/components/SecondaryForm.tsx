@@ -17,6 +17,12 @@ const inputStyle = { background: '#faf7f2', border: '1px solid #c9b99a', color: 
 const labelClass = 'block text-sm font-medium mb-1'
 const labelStyle = { color: '#5c3d1e' }
 
+const SUB_TOPIC_PLACEHOLDERS: Record<SecondaryFormData['subGenre'], string> = {
+  interview: 'לדוגמה: ראיון עם חיים וייצמן על אירועי השבת השחורה',
+  opinion: 'לדוגמה: האם להמשיך במאבק המזוין בבריטים?',
+  background: 'לדוגמה: ההיסטוריה של גשר בנות יעקב',
+}
+
 export default function SecondaryForm({ onSubmit, loading, concepts, clusterTitle }: Props) {
   const [topic, setTopic] = useState('')
   const [subTopic, setSubTopic] = useState('')
@@ -68,7 +74,7 @@ export default function SecondaryForm({ onSubmit, loading, concepts, clusterTitl
         >
           <option value="interview">ראיון</option>
           <option value="opinion">מאמר דעה / פרשנות</option>
-          <option value="letter">מכתב למערכת</option>
+          <option value="background">כתבת רקע (ההיסטוריה של מקום, דמות או ארגון)</option>
         </select>
       </div>
 
@@ -81,7 +87,7 @@ export default function SecondaryForm({ onSubmit, loading, concepts, clusterTitl
           required
           className={inputClass}
           style={inputStyle}
-          placeholder="לדוגמה: קולה של המהגרת — ראיון עם עולה חדשה"
+          placeholder={SUB_TOPIC_PLACEHOLDERS[subGenre]}
         />
       </div>
 

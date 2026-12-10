@@ -13,7 +13,7 @@ export interface NewsFormData extends BaseFormData {
 
 export interface SecondaryFormData extends BaseFormData {
   articleType: 'secondary'
-  subGenre: 'interview' | 'opinion' | 'letter'
+  subGenre: 'interview' | 'opinion' | 'background'
   subTopic: string
   authorGender: 'male' | 'female'
   stance?: string // עמדת הכותב, חובה במאמר דעה
