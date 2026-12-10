@@ -39,6 +39,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'בקשה לא תקינה' }, { status: 400 })
   }
 
+  if (body.articleType === 'secondary' && body.subGenre === 'opinion' && !body.stance?.trim()) {
+    return NextResponse.json({ error: 'במאמר דעה יש לכתוב את העמדה שלכם' }, { status: 400 })
+  }
+
   let system: string
   let user: string
 

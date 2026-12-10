@@ -16,6 +16,7 @@ export interface SecondaryFormData extends BaseFormData {
   subGenre: 'interview' | 'opinion' | 'letter'
   subTopic: string
   authorGender: 'male' | 'female'
+  stance?: string // עמדת הכותב, חובה במאמר דעה
 }
 
 export interface EditorialFormData {

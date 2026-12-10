@@ -25,6 +25,7 @@ export default function SecondaryForm({ onSubmit, loading, concepts, clusterTitl
   const [selectedConcepts, setSelectedConcepts] = useState<string[]>([])
   const [sources, setSources] = useState<string[]>([''])
   const [notes, setNotes] = useState('')
+  const [stance, setStance] = useState('')
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -35,6 +36,7 @@ export default function SecondaryForm({ onSubmit, loading, concepts, clusterTitl
       subTopic,
       subGenre,
       authorGender,
+      stance: subGenre === 'opinion' ? stance.trim() : undefined,
       selectedConcepts,
       sources: sources.filter(Boolean).join('\n\n---\n\n'),
       notes: notes || undefined,
@@ -82,6 +84,26 @@ export default function SecondaryForm({ onSubmit, loading, concepts, clusterTitl
           placeholder="לדוגמה: קולה של המהגרת — ראיון עם עולה חדשה"
         />
       </div>
+
+      {subGenre === 'opinion' && (
+        <div>
+          <label htmlFor="stance" className={labelClass} style={labelStyle}>העמדה שלי</label>
+          <textarea
+            id="stance"
+            value={stance}
+            onChange={e => setStance(e.target.value)}
+            required
+            rows={2}
+            maxLength={300}
+            className="w-full px-3 py-2 rounded-xl text-sm resize-y"
+            style={inputStyle}
+            placeholder="לדוגמה: המאבק המזוין בבריטים חייב להימשך, כי רק הוא יפתח את שערי הארץ לפליטים"
+          />
+          <p className="text-xs mt-0.5" style={{ color: '#8a6a50' }}>
+            כתבו במשפט אחד או שניים מה אתם טוענים ולמה. המאמר ייבנה סביב העמדה שלכם.
+          </p>
+        </div>
+      )}
 
       <div>
         <label className={labelClass} style={labelStyle}>מין הכותב</label>
