@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { geminiUrl, extractText, type GeminiResponse } from '@/lib/gemini'
 import { cleanArticle } from '@/lib/clean-article'
+import { validateRefine } from '@/lib/limits'
 
 export async function POST(request: NextRequest) {
   const apiKey = process.env.GEMINI_API_KEY
@@ -13,6 +14,11 @@ export async function POST(request: NextRequest) {
     body = await request.json()
   } catch {
     return NextResponse.json({ error: 'בקשה לא תקינה' }, { status: 400 })
+  }
+
+  const validationError = validateRefine(body)
+  if (validationError) {
+    return NextResponse.json({ error: validationError }, { status: 400 })
   }
 
   const system = `אתה עורך טקסטים אקדמיים-היסטוריים. קיבלת כתבה שנוצרה עבור תלמיד בגרות והערה לשיפור.

@@ -5,6 +5,7 @@ import { buildNewsPrompt, buildSecondaryPrompt, buildEditorialPrompt } from '@/l
 import { redis } from '@/lib/redis'
 import { geminiUrl, extractText, type GeminiResponse } from '@/lib/gemini'
 import { cleanArticle } from '@/lib/clean-article'
+import { validateFormData } from '@/lib/limits'
 
 const MAX_ARTICLES = 5
 const ADMIN_EMAIL = 'yaacovbod@gmail.com'
@@ -37,6 +38,11 @@ export async function POST(request: NextRequest) {
     body = await request.json()
   } catch {
     return NextResponse.json({ error: 'בקשה לא תקינה' }, { status: 400 })
+  }
+
+  const validationError = validateFormData(body)
+  if (validationError) {
+    return NextResponse.json({ error: validationError }, { status: 400 })
   }
 
   if (body.articleType === 'secondary' && body.subGenre === 'opinion' && !body.stance?.trim()) {

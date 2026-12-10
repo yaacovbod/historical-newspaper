@@ -30,10 +30,14 @@ export default function SourcesList({ sources, onChange, maxSources = 4, maxTota
 
   return (
     <div className="space-y-3">
+      <p className="text-xs" style={{ color: '#8a6a50' }}>
+        הדביקו רק את הקטעים הרלוונטיים לכתבה, לא פרקים שלמים. פחות טקסט מיותר במקורות נותן כתבה מדויקת יותר.
+      </p>
       {sources.map((src, i) => (
         <div key={i} className="flex gap-2 items-start">
           <div className="flex-1">
             <textarea
+              aria-label={`מקור ${i + 1}`}
               value={src}
               onChange={e => update(i, e.target.value)}
               rows={3}
