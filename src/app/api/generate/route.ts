@@ -6,6 +6,7 @@ import { redis } from '@/lib/redis'
 import { geminiUrl, extractText, type GeminiResponse } from '@/lib/gemini'
 import { cleanArticle } from '@/lib/clean-article'
 import { validateFormData } from '@/lib/limits'
+import { isRefusal, REFUSAL_MESSAGE } from '@/lib/refusal'
 
 const MAX_ARTICLES = 5
 const ADMIN_EMAIL = 'yaacovbod@gmail.com'
@@ -119,6 +120,11 @@ export async function POST(request: NextRequest) {
   const result = cleanArticle(extractText(geminiData))
   if (!result) {
     return NextResponse.json({ error: 'לא התקבל תוכן מ-Gemini' }, { status: 502 })
+  }
+
+  // סירוב של המודל לא נספר במכסה ולא נשמר (הדף שומר רק תשובה מוצלחת)
+  if (isRefusal(result)) {
+    return NextResponse.json({ error: REFUSAL_MESSAGE }, { status: 422 })
   }
 
   if (!isAdmin) {

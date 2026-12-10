@@ -171,8 +171,9 @@ export default function Home() {
             </div>
           )}
 
-          {stage === 'form' && articleType && cluster && (
-            <div>
+          {/* הטופס נשאר טעון (מוסתר) בזמן ההמתנה, כדי שבמקרה של שגיאה התלמיד יחזור לטופס מלא ולא יאבד את המקורות שהדביק */}
+          {(stage === 'form' || stage === 'loading') && articleType && cluster && (
+            <div hidden={stage === 'loading'}>
               <button
                 onClick={() => setStage('select')}
                 className="text-sm mb-6 block hover:underline"
