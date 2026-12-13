@@ -61,7 +61,7 @@ Secondary article genres (`subGenre`): `interview`, `opinion`, `background`. The
 - `src/lib/gemini.ts`: model id, endpoint URL (key sent in the `x-goog-api-key` header), and `extractText` (joins all non-thought text parts).
 - `src/lib/clean-article.ts`: `cleanArticle` strips list markers and stray asterisks and turns spaced em/en dashes into commas. Formatting is enforced here, not by asking the model, to save thinking tokens.
 - `src/lib/refusal.ts`: `isRefusal` detects a model refusal (user-directed meta language only). `/api/generate` returns 422, does not count it toward the quota, and the page does not save it.
-- `src/lib/limits.ts`: server-side length limits (sources 20,000 chars, short fields 300, notes 250, up to 4 concepts, editorial up to 4 secondary articles of 20,000 chars, refine article 20,000). The browser limits alone can be bypassed.
+- `src/lib/limits.ts`: server-side length limits (sources 40,000 chars, short fields 300, notes 250, up to 4 concepts, editorial up to 4 secondary articles of 20,000 chars, refine article 20,000). The browser limits alone can be bypassed.
 
 ### Prompt design decisions (teacher-approved, keep them)
 
