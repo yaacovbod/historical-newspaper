@@ -102,3 +102,6 @@ Clerk middleware. Public: `/sign-in`, `/sign-up`, `/terms`, `/accessibility`. Ev
 ## Testing prompt changes
 
 Run the real builders from `src/lib/prompts.ts` against real student sources with `npx tsx`, at least twice per change (thinking tokens vary a lot between runs, so one run says little about cost). Check every citation and page number against the source, check the time perspective, and record thinking tokens from `usageMetadata.thoughtsTokenCount`. Never test with invented sources.
+
+## הנחיות משותפות
+ההנחיות הכלליות לעבודה בכל הפרויקטים נמצאות בקובץ @CLAUDE.shared.md
